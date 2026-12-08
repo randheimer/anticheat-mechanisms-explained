@@ -12,16 +12,163 @@
 
 `EasyAntiCheat_EOS.sys` implements a synchronized multi-threaded architecture consisting of a primary dispatch routine, a periodic watchdog monitor, and 6 dedicated worker threads:
 
-| Thread | Identifier | Role / Module | Core Mechanisms & APIs | Technical Implementation |
-|---|---|---|---|---|
-| **Thread 1** | Host TID `18460` | **Initialization, DriverEntry & Main Dispatch** | `DriverEntry`, `PsLoadedModuleList`, SSDT Hooking, BCD Queries, `\Control\CI` | Initializes engine state, audits 152 loaded drivers, checks BCD integrity flags (`0x16000049`), parses `ntdll.dll`/`win32u.dll` PE headers, sweeps certificate stores across all User hives, writes service telemetry to `Wow6432Node`, creates worker threads 256..261, and registers kernel callbacks. |
-| **Thread 2** | Host TID `17704` | **Heartbeat & Watchdog Monitor** | `RDTSC`, Intel PT MSRs (`IA32_RTIT_*`), `IA32_DEBUGCTL` | Runs continuous 5.0-second watchdog cycles tracking instruction pointer (RIP) progression across driver code segments (`drv+0x3ec92`, `drv+0x1070bf4`, `drv+0x89b9e9`, `drv+0x65e60`), detecting single-stepping and debugger stalls. |
-| **Thread 3** | Host TID `18320` (`Worker 256`) | **Inter-Thread Event Coordinator** | `KeWaitForSingleObject`, Semaphore `0xffffb000004e6058` | Executes an event synchronization wait loop coordinating background worker tasks and signaling execution completion. |
-| **Thread 4** | Host TID `3944` (`Worker 257`) | **Thread Sweeper & Hypervisor Audit** | `PsLookupThreadByThreadId`, `0xC5`, `NtManageHotPatch` | System-wide TID crawl (TID 8..3672+), queries `SystemHypervisorSharedPageInformation` (`0xC5`), probes speculation MSR `0xC80` and kernel hotpatch status via `NtManageHotPatch`. |
-| **Thread 5** | Host TID `19160` (`Worker 258`) | **Process Walk & SEH Unwinder** | `SystemProcessInformation` (`0x5`), `INT 1`/`INT 3`, Traps | Enumerates active processes; triggers intentional access violation at `drv+0x1012da` to validate SEH dispatch table unwinding across 4 frames to `drv+0x399909`. |
-| **Thread 6** | Host TID `16256` (`Worker 259`) | **Kernel Driver Blacklist Sweep** | `SystemModuleInformation` (`0xB`), `RtlCompareString` | Iterates loaded system modules and executes string comparisons against reversing and cheating drivers (`Dbgv.sys`, `PROCMON23.sys`, `dbk64.sys`, etc.). |
-| **Thread 7** | Host TID `7892` (`Worker 260`) | **Deep Process Audit & Secondary SEH Trap** | `SystemProcessInformation` (`0x5`), `PsLookupProcessByProcessId` | Deep inspection of specific processes, verifies process object headers, and executes secondary SEH frame validation. |
-| **Thread 8** | Host TID `3304` (`Worker 261`) | **CatRoot & Catalog Trust Validation** | `ZwOpenFile`, `NtReadFile`, `\CatRoot\{F750E6C3...}` | Reads and cryptographically parses every security catalog file (`.cat`) in the system to verify Windows core package integrity. |
+### Thread 1
+
+**Identifier**
+
+Host TID `18460`
+
+**Role / Module**
+
+**Initialization, DriverEntry & Main Dispatch**
+
+**Core Mechanisms & APIs**
+
+`DriverEntry`, `PsLoadedModuleList`, SSDT Hooking, BCD Queries, `\Control\CI`
+
+**Technical Implementation**
+
+Initializes engine state, audits 152 loaded drivers, checks BCD integrity flags (`0x16000049`), parses `ntdll.dll`/`win32u.dll` PE headers, sweeps certificate stores across all User hives, writes service telemetry to `Wow6432Node`, creates worker threads 256..261, and registers kernel callbacks.
+
+---
+
+### Thread 2
+
+**Identifier**
+
+Host TID `17704`
+
+**Role / Module**
+
+**Heartbeat & Watchdog Monitor**
+
+**Core Mechanisms & APIs**
+
+`RDTSC`, Intel PT MSRs (`IA32_RTIT_*`), `IA32_DEBUGCTL`
+
+**Technical Implementation**
+
+Runs continuous 5.0-second watchdog cycles tracking instruction pointer (RIP) progression across driver code segments (`drv+0x3ec92`, `drv+0x1070bf4`, `drv+0x89b9e9`, `drv+0x65e60`), detecting single-stepping and debugger stalls.
+
+---
+
+### Thread 3
+
+**Identifier**
+
+Host TID `18320` (`Worker 256`)
+
+**Role / Module**
+
+**Inter-Thread Event Coordinator**
+
+**Core Mechanisms & APIs**
+
+`KeWaitForSingleObject`, Semaphore `0xffffb000004e6058`
+
+**Technical Implementation**
+
+Executes an event synchronization wait loop coordinating background worker tasks and signaling execution completion.
+
+---
+
+### Thread 4
+
+**Identifier**
+
+Host TID `3944` (`Worker 257`)
+
+**Role / Module**
+
+**Thread Sweeper & Hypervisor Audit**
+
+**Core Mechanisms & APIs**
+
+`PsLookupThreadByThreadId`, `0xC5`, `NtManageHotPatch`
+
+**Technical Implementation**
+
+System-wide TID crawl (TID 8..3672+), queries `SystemHypervisorSharedPageInformation` (`0xC5`), probes speculation MSR `0xC80` and kernel hotpatch status via `NtManageHotPatch`.
+
+---
+
+### Thread 5
+
+**Identifier**
+
+Host TID `19160` (`Worker 258`)
+
+**Role / Module**
+
+**Process Walk & SEH Unwinder**
+
+**Core Mechanisms & APIs**
+
+`SystemProcessInformation` (`0x5`), `INT 1`/`INT 3`, Traps
+
+**Technical Implementation**
+
+Enumerates active processes; triggers intentional access violation at `drv+0x1012da` to validate SEH dispatch table unwinding across 4 frames to `drv+0x399909`.
+
+---
+
+### Thread 6
+
+**Identifier**
+
+Host TID `16256` (`Worker 259`)
+
+**Role / Module**
+
+**Kernel Driver Blacklist Sweep**
+
+**Core Mechanisms & APIs**
+
+`SystemModuleInformation` (`0xB`), `RtlCompareString`
+
+**Technical Implementation**
+
+Iterates loaded system modules and executes string comparisons against reversing and cheating drivers (`Dbgv.sys`, `PROCMON23.sys`, `dbk64.sys`, etc.).
+
+---
+
+### Thread 7
+
+**Identifier**
+
+Host TID `7892` (`Worker 260`)
+
+**Role / Module**
+
+**Deep Process Audit & Secondary SEH Trap**
+
+**Core Mechanisms & APIs**
+
+`SystemProcessInformation` (`0x5`), `PsLookupProcessByProcessId`
+
+**Technical Implementation**
+
+Deep inspection of specific processes, verifies process object headers, and executes secondary SEH frame validation.
+
+---
+
+### Thread 8
+
+**Identifier**
+
+Host TID `3304` (`Worker 261`)
+
+**Role / Module**
+
+**CatRoot & Catalog Trust Validation**
+
+**Core Mechanisms & APIs**
+
+`ZwOpenFile`, `NtReadFile`, `\CatRoot\{F750E6C3...}`
+
+**Technical Implementation**
+
+Reads and cryptographically parses every security catalog file (`.cat`) in the system to verify Windows core package integrity.
 
 ---
 

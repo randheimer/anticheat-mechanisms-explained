@@ -12,13 +12,83 @@
 
 `BEDaisy.sys` implements a multi-threaded architecture consisting of a primary dispatch thread, asynchronous synchronization mutexes, periodic timing routines, and background worker threads.
 
-| Component / Thread | Role | APIs & Kernel Mechanisms | Technical Implementation |
-|---|---|---|---|
-| **Thread 1: Main Dispatch & Init** | **DriverEntry & System Registration** | `DriverEntry`, `IoCreateDevice`, `IoCreateSymbolicLink`, `ObRegisterCallbacks`, `ZwOpenSection` | Creates the driver device object (`\Device\BEDaisy`), registers Process/Thread creation and handle duplication filter callbacks (`ObRegisterCallbacks`), queries ACPI tables via `HalAcpiGetTableEx`, and audits `\Device\PhysicalMemory` section handles. |
-| **Thread 2: Watchdog & Timing** | **Timing & Latency Monitor** | `RDTSC`, `KeDelayExecutionThread`, `KeQuerySystemTimePrecise` | Executes continuous 5.0-second watchdog cycles tracking instruction pointer (RIP) progression across driver code segments (`drv+0x6359cb`, `drv+0x57ec22`, `drv+0x420b3f`, `drv+0x704bb2`) to detect debugger stalls, hypervisor execution pauses, or clock warping. |
-| **Thread 3: Module Text Sweeper (Worker 256)** | **Disk vs Memory Text Section Verifier** | `PsLoadedModuleList`, `ZwOpenFile`, `NtReadFile`, `KeReleaseMutex`, `ZwCreateSection`, `ZwMapViewOfSection` | Iterates all loaded drivers in `PsLoadedModuleList` (152+ modules). Reads 4096-byte blocks from disk via `NtReadFile` and compares them against loaded memory pages, calculating cryptographic checksum seeds (`Seed: ...`). Maps `ntdll.dll` and `win32kbase.sys` to audit export tables and Shadow SSDT structures. |
-| **Thread 4: Memory & Handle Scanner** | **Process & Physical Memory Auditor** | `ZwQuerySystemInformation(0x5)`, `MmIsAddressValid`, `ProbeForRead`, `PsSuspendProcess`, `PsResumeProcess` | Iterates active user-mode processes and kernel handle tables, scanning process virtual memory for injected dynamic link libraries, RWX memory regions, and unsigned code sections while temporarily suspending target processes. |
-| **Thread 5: Client Communication** | **Game IOCTL Dispatcher** | `ZwDeviceIoControlFile`, `IRP_MJ_DEVICE_CONTROL` | Handles encryption, decryption, and secure packet queuing between `BEDaisy.sys`, `BEService.exe` (User-Mode Service), and the game client binary (`BEClient_x64.dll`). |
+### Thread 1: Main Dispatch & Init
+
+**Role**
+
+**DriverEntry & System Registration**
+
+**APIs & Kernel Mechanisms**
+
+`DriverEntry`, `IoCreateDevice`, `IoCreateSymbolicLink`, `ObRegisterCallbacks`, `ZwOpenSection`
+
+**Technical Implementation**
+
+Creates the driver device object (`\Device\BEDaisy`), registers Process/Thread creation and handle duplication filter callbacks (`ObRegisterCallbacks`), queries ACPI tables via `HalAcpiGetTableEx`, and audits `\Device\PhysicalMemory` section handles.
+
+---
+
+### Thread 2: Watchdog & Timing
+
+**Role**
+
+**Timing & Latency Monitor**
+
+**APIs & Kernel Mechanisms**
+
+`RDTSC`, `KeDelayExecutionThread`, `KeQuerySystemTimePrecise`
+
+**Technical Implementation**
+
+Executes continuous 5.0-second watchdog cycles tracking instruction pointer (RIP) progression across driver code segments (`drv+0x6359cb`, `drv+0x57ec22`, `drv+0x420b3f`, `drv+0x704bb2`) to detect debugger stalls, hypervisor execution pauses, or clock warping.
+
+---
+
+### Thread 3: Module Text Sweeper (Worker 256)
+
+**Role**
+
+**Disk vs Memory Text Section Verifier**
+
+**APIs & Kernel Mechanisms**
+
+`PsLoadedModuleList`, `ZwOpenFile`, `NtReadFile`, `KeReleaseMutex`, `ZwCreateSection`, `ZwMapViewOfSection`
+
+**Technical Implementation**
+
+Iterates all loaded drivers in `PsLoadedModuleList` (152+ modules). Reads 4096-byte blocks from disk via `NtReadFile` and compares them against loaded memory pages, calculating cryptographic checksum seeds (`Seed: ...`). Maps `ntdll.dll` and `win32kbase.sys` to audit export tables and Shadow SSDT structures.
+
+---
+
+### Thread 4: Memory & Handle Scanner
+
+**Role**
+
+**Process & Physical Memory Auditor**
+
+**APIs & Kernel Mechanisms**
+
+`ZwQuerySystemInformation(0x5)`, `MmIsAddressValid`, `ProbeForRead`, `PsSuspendProcess`, `PsResumeProcess`
+
+**Technical Implementation**
+
+Iterates active user-mode processes and kernel handle tables, scanning process virtual memory for injected dynamic link libraries, RWX memory regions, and unsigned code sections while temporarily suspending target processes.
+
+---
+
+### Thread 5: Client Communication
+
+**Role**
+
+**Game IOCTL Dispatcher**
+
+**APIs & Kernel Mechanisms**
+
+`ZwDeviceIoControlFile`, `IRP_MJ_DEVICE_CONTROL`
+
+**Technical Implementation**
+
+Handles encryption, decryption, and secure packet queuing between `BEDaisy.sys`, `BEService.exe` (User-Mode Service), and the game client binary (`BEClient_x64.dll`).
 
 ---
 
