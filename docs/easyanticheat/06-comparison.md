@@ -10,18 +10,123 @@
 
 ---
 
-| Technical Dimension | EasyAntiCheat (`EasyAntiCheat_EOS.sys`) | BattlEye (`BEDaisy.sys`) |
-|---|---|---|
-| **Multi-Thread Architecture** | **8 concurrent threads at startup**: 1 Main + 1 Watchdog (5s) + 6 dedicated Worker Threads (256..261). | **3+ active threads at startup**: 1 Main Init/Dispatch + 1 Watchdog (5s) + 1 Sequential Module Sweeper. |
-| **Driver Integrity Sweeper** | **Targeted Blacklist & Trust Verification**: Focuses on catalog verification (`\CatRoot\*.cat`) and blacklisted driver string matching (`dbk64.sys`, `PROCMON23.sys`) via `SystemModuleInformation`. | **Direct Raw Page Comparison**: Sequentially opens disk PE files for all 152+ loaded drivers (`PsLoadedModuleList`), reads 4KB chunks via `NtReadFile`, and hashes memory pages (`Seed: ...`). |
-| **Hypervisor & VM Detection** | **Hyper-V Shared Page (`0xC5`) Validation**: Directly validates `SystemHypervisorSharedPageInformation` (`0xC5`), `QpcMultiplier`, `QpcBias`, and synthetic MSRs (`0x40000020`). | **RDTSC Differential Profiling**: Detects VM-Exit execution latency spikes (>1,000 cycles) during repetitive timing probes (`RDTSC` at `drv+0x76e23f`). |
-| **Boot Policy Validation** | **Direct BCD Policy Navigation**: Queries `0x5A` `BootIdentifier` to read `\BCD00000000\...\Elements\16000049` (`DisableIntegrityChecks`) directly. | Inspects BCD indirectly through system identifiers and registry descriptors. |
-| **HWID Primary Anchors** | BootIdentifier GUID (`0x5A`), BCD object hierarchy, NVIDIA GPU UUID (`NV2080`), UEFI NVRAM variables, TPM 2.0 capabilities. | ACPI tables (`TPM2`, `DSDT`, `FACP`), Physical BIOS ROM scan (`0xF0000..0xFFFFF`), ATA IDENTIFY smart serials, permanent NIC MAC (`OID_802_3_PERMANENT_ADDR`). |
-| **Physical Memory Auditing** | Relies on virtual address table walks, PTE validation, and user/kernel boundary checks. | Explicitly opens `\Device\PhysicalMemory` section handle via `ZwOpenSection` and validates object header via `ObReferenceObjectByHandle`. |
-| **Thread & Process Audits** | Performs deep **system-wide TID crawl** (iterating TID 8..3672+ via `PsLookupThreadByThreadId`) across all active threads. | Uses `SystemProcessInformation` (`0x5`) with temporary process suspension (`PsSuspendProcess` / `PsResumeProcess`). |
-| **SEH Integrity Verification** | **Active SEH Trapping**: Intentionally triggers page faults/access violations to verify kernel SEH unwinding across 4 stack frames. | Standard kernel exception handlers for memory probing. |
-| **Code Integrity (CI) Integration** | Intercepts `\Registry\Machine\System\CurrentControlSet\Control\CI` and writes `DebugFlags = 0x10`. | Verifies `CI.dll` disk-vs-memory binary integrity in sweeper thread. |
-| **Communication Channel** | Proprietary encrypted IOCTL protocol with `EasyAntiCheat_EOS.exe` and EOS SDK pipeline. | Proprietary encrypted IOCTL protocol with `BEService.exe` and `BEClient_x64.dll`. |
+### Multi-Thread Architecture
+
+**EasyAntiCheat (`EasyAntiCheat_EOS.sys`)**
+
+**8 concurrent threads at startup**: 1 Main + 1 Watchdog (5s) + 6 dedicated Worker Threads (256..261).
+
+**BattlEye (`BEDaisy.sys`)**
+
+**3+ active threads at startup**: 1 Main Init/Dispatch + 1 Watchdog (5s) + 1 Sequential Module Sweeper.
+
+---
+
+### Driver Integrity Sweeper
+
+**EasyAntiCheat (`EasyAntiCheat_EOS.sys`)**
+
+**Targeted Blacklist & Trust Verification**: Focuses on catalog verification (`\CatRoot\*.cat`) and blacklisted driver string matching (`dbk64.sys`, `PROCMON23.sys`) via `SystemModuleInformation`.
+
+**BattlEye (`BEDaisy.sys`)**
+
+**Direct Raw Page Comparison**: Sequentially opens disk PE files for all 152+ loaded drivers (`PsLoadedModuleList`), reads 4KB chunks via `NtReadFile`, and hashes memory pages (`Seed: ...`).
+
+---
+
+### Hypervisor & VM Detection
+
+**EasyAntiCheat (`EasyAntiCheat_EOS.sys`)**
+
+**Hyper-V Shared Page (`0xC5`) Validation**: Directly validates `SystemHypervisorSharedPageInformation` (`0xC5`), `QpcMultiplier`, `QpcBias`, and synthetic MSRs (`0x40000020`).
+
+**BattlEye (`BEDaisy.sys`)**
+
+**RDTSC Differential Profiling**: Detects VM-Exit execution latency spikes (>1,000 cycles) during repetitive timing probes (`RDTSC` at `drv+0x76e23f`).
+
+---
+
+### Boot Policy Validation
+
+**EasyAntiCheat (`EasyAntiCheat_EOS.sys`)**
+
+**Direct BCD Policy Navigation**: Queries `0x5A` `BootIdentifier` to read `\BCD00000000\...\Elements\16000049` (`DisableIntegrityChecks`) directly.
+
+**BattlEye (`BEDaisy.sys`)**
+
+Inspects BCD indirectly through system identifiers and registry descriptors.
+
+---
+
+### HWID Primary Anchors
+
+**EasyAntiCheat (`EasyAntiCheat_EOS.sys`)**
+
+BootIdentifier GUID (`0x5A`), BCD object hierarchy, NVIDIA GPU UUID (`NV2080`), UEFI NVRAM variables, TPM 2.0 capabilities.
+
+**BattlEye (`BEDaisy.sys`)**
+
+ACPI tables (`TPM2`, `DSDT`, `FACP`), Physical BIOS ROM scan (`0xF0000..0xFFFFF`), ATA IDENTIFY smart serials, permanent NIC MAC (`OID_802_3_PERMANENT_ADDR`).
+
+---
+
+### Physical Memory Auditing
+
+**EasyAntiCheat (`EasyAntiCheat_EOS.sys`)**
+
+Relies on virtual address table walks, PTE validation, and user/kernel boundary checks.
+
+**BattlEye (`BEDaisy.sys`)**
+
+Explicitly opens `\Device\PhysicalMemory` section handle via `ZwOpenSection` and validates object header via `ObReferenceObjectByHandle`.
+
+---
+
+### Thread & Process Audits
+
+**EasyAntiCheat (`EasyAntiCheat_EOS.sys`)**
+
+Performs deep **system-wide TID crawl** (iterating TID 8..3672+ via `PsLookupThreadByThreadId`) across all active threads.
+
+**BattlEye (`BEDaisy.sys`)**
+
+Uses `SystemProcessInformation` (`0x5`) with temporary process suspension (`PsSuspendProcess` / `PsResumeProcess`).
+
+---
+
+### SEH Integrity Verification
+
+**EasyAntiCheat (`EasyAntiCheat_EOS.sys`)**
+
+**Active SEH Trapping**: Intentionally triggers page faults/access violations to verify kernel SEH unwinding across 4 stack frames.
+
+**BattlEye (`BEDaisy.sys`)**
+
+Standard kernel exception handlers for memory probing.
+
+---
+
+### Code Integrity (CI) Integration
+
+**EasyAntiCheat (`EasyAntiCheat_EOS.sys`)**
+
+Intercepts `\Registry\Machine\System\CurrentControlSet\Control\CI` and writes `DebugFlags = 0x10`.
+
+**BattlEye (`BEDaisy.sys`)**
+
+Verifies `CI.dll` disk-vs-memory binary integrity in sweeper thread.
+
+---
+
+### Communication Channel
+
+**EasyAntiCheat (`EasyAntiCheat_EOS.sys`)**
+
+Proprietary encrypted IOCTL protocol with `EasyAntiCheat_EOS.exe` and EOS SDK pipeline.
+
+**BattlEye (`BEDaisy.sys`)**
+
+Proprietary encrypted IOCTL protocol with `BEService.exe` and `BEClient_x64.dll`.
 
 ---
 
