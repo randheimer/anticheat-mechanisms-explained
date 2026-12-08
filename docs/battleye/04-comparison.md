@@ -1,3 +1,5 @@
+[Home](../../README.md) / [BattlEye](../../BATTLEYE_RUNTIME_ANALYSIS.md) / Chapter 4 of 4
+
 # BattlEye Kernel Module (BEDaisy.sys) Technical Architecture & Telemetry Analysis
 
 > **Target Module & Game Environment**: BattlEye (`BEDaisy.sys`) kernel driver deployment for **Grand Theft Auto V (GTA 5)**.
