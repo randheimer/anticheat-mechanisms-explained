@@ -6,7 +6,11 @@
 
 > **Target Module & Game Environment**: EasyAntiCheat (`EasyAntiCheat_EOS.sys`) kernel driver deployment for **Fortnite (Epic Games / EOS)**.
 
-## Chapters
+## V2 static analysis
+
+[Explore the new static-analysis edition](docs/easyanticheat/v2/README.md)
+
+## V1 runtime chapters
 
 Select a chapter to read the original analysis in smaller sections. Each chapter includes an on-page contents list and navigation.
 

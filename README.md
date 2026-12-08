@@ -13,6 +13,12 @@ A comprehensive repository dedicated to reverse engineering, architecture docume
   <a href="EAC_RUNTIME_ANALYSIS.md"><img width="49%" src="./assets/easyanticheat.svg" alt="EasyAntiCheat runtime analysis — 6 chapters" /></a>
 </div>
 
+## EasyAntiCheat V2 — Static analysis
+
+[Open the new static-analysis documentation](docs/easyanticheat/v2/README.md)
+
+Seven chapters covering sample inventory, component architecture, static driver structure, kernel security, hardware telemetry, user-mode integration and monitoring research.
+
 ## Chapter index
 
 Choose a chapter below to open its dedicated page. Each page contains its own section index and previous/next navigation.
