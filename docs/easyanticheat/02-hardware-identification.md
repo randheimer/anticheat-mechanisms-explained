@@ -1,3 +1,5 @@
+[Home](../../README.md) / [EasyAntiCheat](../../EAC_RUNTIME_ANALYSIS.md) / Chapter 2 of 6
+
 # EasyAntiCheat Kernel Module (EasyAntiCheat_EOS.sys) Technical Architecture & Telemetry Analysis
 
 > **Target Module & Game Environment**: EasyAntiCheat (`EasyAntiCheat_EOS.sys`) kernel driver deployment for **Fortnite (Epic Games / EOS)**.

@@ -1,10 +1,12 @@
-# EasyAntiCheat Kernel Module (EasyAntiCheat_EOS.sys) Technical Architecture & Telemetry Analysis
+[← Repository home](README.md) · [BattlEye](BATTLEYE_RUNTIME_ANALYSIS.md)
+
+<img src="./assets/easyanticheat.svg" width="440" alt="EasyAntiCheat runtime analysis" />
+
+# EasyAntiCheat runtime analysis
 
 > **Target Module & Game Environment**: EasyAntiCheat (`EasyAntiCheat_EOS.sys`) kernel driver deployment for **Fortnite (Epic Games / EOS)**.
 
----
-
-## Contents
+## Chapters
 
 - [1. Architecture & Thread Lifecycle](docs/easyanticheat/01-architecture.md)
 - [2. Hardware Identification (HWID) Telemetry](docs/easyanticheat/02-hardware-identification.md)
@@ -15,4 +17,4 @@
 
 ---
 
-[Repository home](README.md)
+[Start reading](docs/easyanticheat/01-architecture.md) · [Repository home](README.md)
