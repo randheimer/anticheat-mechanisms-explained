@@ -1,16 +1,16 @@
-[Home](../../README.md) / [EasyAntiCheat](../../EAC_RUNTIME_ANALYSIS.md) / Chapter 6 of 6
+[Home](../../README.md) / [EasyAntiCheat](../../EAC_RUNTIME_ANALYSIS.md) / Chapter 6 of 8
 
 <img src="../../assets/easyanticheat-chapter.svg" width="100%" alt="EasyAntiCheat research documentation" />
 
 # 6. Technical Comparison: EasyAntiCheat vs. BattlEye
 
-> **Target Module & Game Environment**: EasyAntiCheat (`EasyAntiCheat_EOS.sys`) kernel driver deployment for **Fortnite (Epic Games / EOS)**.
+> **Target Module & Game Environment:** EasyAntiCheat (`EasyAntiCheat_EOS.sys`) · Fortnite (Epic Games / EOS).
 
-[← Previous chapter](./05-process-thread-audits.md) · [Chapter index](../../EAC_RUNTIME_ANALYSIS.md)
-
+[← Previous chapter](./05-process-thread-audits.md) · [Chapter index](../../EAC_RUNTIME_ANALYSIS.md) · [Next chapter →](./07-static-driver-analysis.md)
 
 ## On this page
 
+- [Comparison scope](#comparison-scope)
 - [Multi-Thread Architecture](#multi-thread-architecture)
 - [Driver Integrity Sweeper](#driver-integrity-sweeper)
 - [Hypervisor & VM Detection](#hypervisor--vm-detection)
@@ -23,6 +23,10 @@
 - [Communication Channel](#communication-channel)
 
 ---
+
+## Comparison scope
+
+The comparison below retains the earlier runtime observations. For the newer EAC static analysis, see [Static Driver Analysis](07-static-driver-analysis.md) and [Kernel Security](05-process-thread-audits.md). The static report describes Windows callback interfaces, while the earlier account mentions SSDT hooking; the difference is unresolved.
 
 ## Multi-Thread Architecture
 
@@ -144,4 +148,4 @@ Proprietary encrypted IOCTL protocol with `BEService.exe` and `BEClient_x64.dll`
 
 ---
 
-[← Previous chapter](./05-process-thread-audits.md) · [Chapter index](../../EAC_RUNTIME_ANALYSIS.md)
+[← Previous chapter](./05-process-thread-audits.md) · [Chapter index](../../EAC_RUNTIME_ANALYSIS.md) · [Next chapter →](./07-static-driver-analysis.md)

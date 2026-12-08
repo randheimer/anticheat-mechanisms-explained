@@ -1,20 +1,22 @@
-[Home](../../README.md) / [EasyAntiCheat](../../EAC_RUNTIME_ANALYSIS.md) / Chapter 4 of 6
+[Home](../../README.md) / [EasyAntiCheat](../../EAC_RUNTIME_ANALYSIS.md) / Chapter 4 of 8
 
 <img src="../../assets/easyanticheat-chapter.svg" width="100%" alt="EasyAntiCheat research documentation" />
 
 # 4. Certificate Store & Catalog Verification
 
-> **Target Module & Game Environment**: EasyAntiCheat (`EasyAntiCheat_EOS.sys`) kernel driver deployment for **Fortnite (Epic Games / EOS)**.
+> **Target Module & Game Environment:** EasyAntiCheat (`EasyAntiCheat_EOS.sys`) · Fortnite (Epic Games / EOS).
 
 [← Previous chapter](./03-loaded-modules.md) · [Chapter index](../../EAC_RUNTIME_ANALYSIS.md) · [Next chapter →](./05-process-thread-audits.md)
 
-
 ## On this page
 
+- [Runtime certificate observations](#runtime-certificate-observations)
 - [4.1 Multi-Store Certificate Store & User Hive Sweep](#41-multi-store-certificate-store--user-hive-sweep)
 - [4.2 CatRoot Cryptographic Security Catalog Verification](#42-catroot-cryptographic-security-catalog-verification)
 
 ---
+
+## Runtime certificate observations
 
 ## 4.1 Multi-Store Certificate Store & User Hive Sweep
 
@@ -51,7 +53,6 @@ Thread 8 (Worker 261) performs an exhaustive scan of the Windows security catalo
 - **Mechanism:** Opens each `.cat` file via `ZwOpenFile`, reads binary catalog headers via `NtReadFile`, and hashes file records to verify that system binaries match official Microsoft signatures.
 
 ---
-
 
 ---
 

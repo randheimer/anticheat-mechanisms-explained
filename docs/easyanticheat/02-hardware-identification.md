@@ -1,16 +1,17 @@
-[Home](../../README.md) / [EasyAntiCheat](../../EAC_RUNTIME_ANALYSIS.md) / Chapter 2 of 6
+[Home](../../README.md) / [EasyAntiCheat](../../EAC_RUNTIME_ANALYSIS.md) / Chapter 2 of 8
 
 <img src="../../assets/easyanticheat-chapter.svg" width="100%" alt="EasyAntiCheat research documentation" />
 
-# 2. Hardware Identification (HWID) Telemetry
+# 2. Hardware Identification (HWID) & Platform Telemetry
 
-> **Target Module & Game Environment**: EasyAntiCheat (`EasyAntiCheat_EOS.sys`) kernel driver deployment for **Fortnite (Epic Games / EOS)**.
+> **Target Module & Game Environment:** EasyAntiCheat (`EasyAntiCheat_EOS.sys`) · Fortnite (Epic Games / EOS).
 
 [← Previous chapter](./01-architecture.md) · [Chapter index](../../EAC_RUNTIME_ANALYSIS.md) · [Next chapter →](./03-loaded-modules.md)
 
-
 ## On this page
 
+- [Platform telemetry overview](#platform-telemetry-overview)
+- [Static versus runtime analysis](#static-versus-runtime-analysis)
 - [HWID identifier system](#hwid-identifier-system)
 - [2.1 Boot Identifier GUID (0x5A)](#21-boot-identifier-guid-0x5a)
 - [2.2 BCD Integrity Policy Element (0x16000049)](#22-bcd-integrity-policy-element-0x16000049)
@@ -26,6 +27,23 @@
 - [2.12 UEFI NVRAM Secure Boot Variables](#212-uefi-nvram-secure-boot-variables)
 - [2.13 TPM 2.0 Security Information (0x88)](#213-tpm-20-security-information-0x88)
 - [2.14 Windows Registry GUIDs & Telemetry](#214-windows-registry-guids--telemetry)
+
+---
+
+## Platform telemetry overview
+
+The source examines hardware-level telemetry and platform security across several categories.
+
+- **Firmware and platform:** ACPI, SMBIOS and TPM.
+- **Storage and identity:** Disk and system identification.
+- **PCIe and DMA:** Device and platform monitoring.
+- **IOMMU:** Hardware isolation and translation.
+- **USB and HID:** Input-device environment.
+- **CPU and virtualization:** Processor and hypervisor-related observations.
+
+## Static versus runtime analysis
+
+The source discusses privileged instruction occurrences in the driver as part of static analysis. Instruction occurrences and runtime execution are distinct kinds of evidence.
 
 ---
 
@@ -151,7 +169,6 @@ EasyAntiCheat gathers hardware identifiers across multiple kernel interfaces and
 - `HKLM\SYSTEM\CurrentControlSet\Control\IDConfigDB\Hardware Profiles\0001\HwProfileGuid`
 
 ---
-
 
 ---
 

@@ -10,14 +10,8 @@ A comprehensive repository dedicated to reverse engineering, architecture docume
 
 <div align="center">
   <a href="BATTLEYE_RUNTIME_ANALYSIS.md"><img width="49%" src="./assets/battleye.svg" alt="BattlEye runtime analysis — 4 chapters" /></a>
-  <a href="EAC_RUNTIME_ANALYSIS.md"><img width="49%" src="./assets/easyanticheat.svg" alt="EasyAntiCheat runtime analysis — 6 chapters" /></a>
+  <a href="EAC_RUNTIME_ANALYSIS.md"><img width="49%" src="./assets/easyanticheat.svg" alt="EasyAntiCheat static and runtime analysis — 8 chapters" /></a>
 </div>
-
-## EasyAntiCheat V2 — Static analysis
-
-[Open the new static-analysis documentation](docs/easyanticheat/v2/README.md)
-
-Seven chapters covering sample inventory, component architecture, static driver structure, kernel security, hardware telemetry, user-mode integration and monitoring research.
 
 ## Chapter index
 
@@ -37,11 +31,13 @@ Choose a chapter below to open its dedicated page. Each page contains its own se
 `EasyAntiCheat_EOS.sys` · Fortnite / EOS
 
 - [1. Architecture & Thread Lifecycle](docs/easyanticheat/01-architecture.md)
-- [2. Hardware Identification (HWID) Telemetry](docs/easyanticheat/02-hardware-identification.md)
+- [2. Hardware Identification (HWID) & Platform Telemetry](docs/easyanticheat/02-hardware-identification.md)
 - [3. Loaded System Modules Audited (152 Drivers)](docs/easyanticheat/03-loaded-modules.md)
 - [4. Certificate Store & Catalog Verification](docs/easyanticheat/04-certificate-verification.md)
-- [5. Process & Thread Subsystem Audits](docs/easyanticheat/05-process-thread-audits.md)
+- [5. Process & Thread Audits, Kernel Security](docs/easyanticheat/05-process-thread-audits.md)
 - [6. Technical Comparison: EasyAntiCheat vs. BattlEye](docs/easyanticheat/06-comparison.md)
+- [7. Static Driver Analysis](docs/easyanticheat/07-static-driver-analysis.md)
+- [8. User-mode Runtime & EOS SDK](docs/easyanticheat/08-usermode-and-eos.md)
 
 ---
 
@@ -53,4 +49,4 @@ Choose a chapter below to open its dedicated page. Each page contains its own se
 - **Comparative Research**: In-depth comparisons between different security engines (e.g., EasyAntiCheat vs. BattlEye).
 
 > [!NOTE]
-> The chapters retain the wording of the original runtime analysis documents. The target module and game environment are identified at the beginning of each chapter. The restructuring does not add new technical findings or independently verify the original observations.
+> The documentation combines earlier runtime observations with supplied static-analysis research. These are distinct evidence types; the technical observations have not been independently reproduced here.

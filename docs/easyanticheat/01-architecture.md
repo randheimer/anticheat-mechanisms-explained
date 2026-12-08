@@ -1,16 +1,19 @@
-[Home](../../README.md) / [EasyAntiCheat](../../EAC_RUNTIME_ANALYSIS.md) / Chapter 1 of 6
+[Home](../../README.md) / [EasyAntiCheat](../../EAC_RUNTIME_ANALYSIS.md) / Chapter 1 of 8
 
 <img src="../../assets/easyanticheat-chapter.svg" width="100%" alt="EasyAntiCheat research documentation" />
 
 # 1. Architecture & Thread Lifecycle
 
-> **Target Module & Game Environment**: EasyAntiCheat (`EasyAntiCheat_EOS.sys`) kernel driver deployment for **Fortnite (Epic Games / EOS)**.
+> **Target Module & Game Environment:** EasyAntiCheat (`EasyAntiCheat_EOS.sys`) · Fortnite (Epic Games / EOS).
 
 [Chapter index](../../EAC_RUNTIME_ANALYSIS.md) · [Next chapter →](./02-hardware-identification.md)
 
-
 ## On this page
 
+- [Sample inventory](#sample-inventory)
+- [Architecture at a glance](#architecture-at-a-glance)
+- [Component responsibilities](#component-responsibilities)
+- [Runtime thread observations](#runtime-thread-observations)
 - [Thread 1](#thread-1)
 - [Thread 2](#thread-2)
 - [Thread 3](#thread-3)
@@ -21,6 +24,67 @@
 - [Thread 8](#thread-8)
 
 ---
+
+## Sample inventory
+
+| Property | Value |
+| --- | --- |
+| Game | Fortnite |
+| Edition | Easy Anti-Cheat (Epic Online Services) |
+| Product | `prod-fn` |
+| Sandbox | `fn` |
+| Bootstrapper | 2.0.0, x86-64 |
+| Kernel module | `EasyAntiCheat_EOS.sys`, v3.2.0 |
+| Driver size | 39,930,520 bytes |
+| Debug metadata | `Core.pdb` |
+
+### Component inventory
+
+- **Service and driver:** Windows service, setup component and kernel driver.
+- **Game launchers and SDK:** Fortnite launch components and `EOSSDK-Win64-Shipping.dll`.
+- **Game anti-cheat folder:** Configuration, certificates, licenses and localization.
+- **Cached runtime:** EAC runtime module and associated configuration.
+
+
+## Architecture at a glance
+
+```mermaid
+flowchart TD
+    G["Fortnite bootstrapper and launcher"] --> U["User-mode anti-cheat runtime"]
+    G --> S["Windows service"]
+    S --> K["Kernel driver"]
+    U <--> K
+    G --> SDK["EOS SDK"]
+    SDK <--> EOS["Epic Online Services"]
+```
+
+## Component responsibilities
+
+### Launcher and bootstrapper
+
+The launch pipeline coordinates the game, anti-cheat runtime and Windows service.
+
+### Windows service
+
+The service is responsible for coordinating the anti-cheat lifecycle, configuration and security-related telemetry.
+
+### User-mode runtime
+
+The runtime is associated with `easyanticheat_x64.eac` and its unpacked DLL representation. It participates in startup checks and game integration.
+
+### Kernel driver
+
+`EasyAntiCheat_EOS.sys` provides the kernel-mode monitoring layer.
+
+### Communication and EOS
+
+The source describes shared-memory and event-based coordination between components, alongside integration with Epic Online Services.
+
+---
+
+## Runtime thread observations
+
+The thread descriptions below come from the earlier runtime analysis. The static analysis and runtime observations describe different kinds of evidence.
 
 `EasyAntiCheat_EOS.sys` implements a synchronized multi-threaded architecture consisting of a primary dispatch routine, a periodic watchdog monitor, and 6 dedicated worker threads:
 
@@ -135,7 +199,6 @@ Deep inspection of specific processes, verifies process object headers, and exec
 Reads and cryptographically parses every security catalog file (`.cat`) in the system to verify Windows core package integrity.
 
 ---
-
 
 ---
 

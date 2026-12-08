@@ -1,16 +1,16 @@
-[Home](../../README.md) / [EasyAntiCheat](../../EAC_RUNTIME_ANALYSIS.md) / Chapter 3 of 6
+[Home](../../README.md) / [EasyAntiCheat](../../EAC_RUNTIME_ANALYSIS.md) / Chapter 3 of 8
 
 <img src="../../assets/easyanticheat-chapter.svg" width="100%" alt="EasyAntiCheat research documentation" />
 
 # 3. Loaded System Modules Audited (152 Drivers)
 
-> **Target Module & Game Environment**: EasyAntiCheat (`EasyAntiCheat_EOS.sys`) kernel driver deployment for **Fortnite (Epic Games / EOS)**.
+> **Target Module & Game Environment:** EasyAntiCheat (`EasyAntiCheat_EOS.sys`) · Fortnite (Epic Games / EOS).
 
 [← Previous chapter](./02-hardware-identification.md) · [Chapter index](../../EAC_RUNTIME_ANALYSIS.md) · [Next chapter →](./04-certificate-verification.md)
 
-
 ## On this page
 
+- [Runtime inventory](#runtime-inventory)
 - [Modules 1–20](#modules-120)
 - [Modules 21–40](#modules-2140)
 - [Modules 41–60](#modules-4160)
@@ -21,6 +21,10 @@
 - [Modules 141–152](#modules-141152)
 
 ---
+
+## Runtime inventory
+
+The following 152 modules belong to the earlier runtime inventory, not a newly measured list for the static-analysis build.
 
 During startup, `EasyAntiCheat_EOS.sys` iterates the complete `PsLoadedModuleList` linked list, resolving and validating PE headers for all 152 active kernel drivers:
 
@@ -217,7 +221,6 @@ During startup, `EasyAntiCheat_EOS.sys` iterates the complete `PsLoadedModuleLis
 | **152** | `wintun.sys` | Wintun High Performance Tunnel Driver |
 
 ---
-
 
 ---
 
