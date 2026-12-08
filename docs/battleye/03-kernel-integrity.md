@@ -1,12 +1,14 @@
 [Home](../../README.md) / [BattlEye](../../BATTLEYE_RUNTIME_ANALYSIS.md) / Chapter 3 of 4
 
-# BattlEye Kernel Module (BEDaisy.sys) Technical Architecture & Telemetry Analysis
+<img src="../../assets/battleye-chapter.svg" width="100%" alt="BattlEye research documentation" />
+
+# 3. Kernel Integrity & Anti-Tamper Routines
 
 > **Target Module & Game Environment**: BattlEye (`BEDaisy.sys`) kernel driver deployment for **Grand Theft Auto V (GTA 5)**.
 
----
+[← Previous chapter](./02-hardware-identification.md) · [Chapter index](../../BATTLEYE_RUNTIME_ANALYSIS.md) · [Next chapter →](./04-comparison.md)
 
-## 3. Kernel Integrity & Anti-Tamper Routines
+---
 
 ### 3.1 Driver Text Section Integrity Sweeper (Worker 256)
 BattlEye implements a systematic disk-to-memory kernel verification loop:
@@ -56,4 +58,4 @@ BattlEye implements a systematic disk-to-memory kernel verification loop:
 
 ---
 
-[Repository home](../../README.md) · [BattlEye contents](../../BATTLEYE_RUNTIME_ANALYSIS.md) · [Previous: 2. Hardware Identification (HWID) Telemetry](./02-hardware-identification.md) · [Next: 4. Technical Comparison: BattlEye vs. EasyAntiCheat](./04-comparison.md)
+[← Previous chapter](./02-hardware-identification.md) · [Chapter index](../../BATTLEYE_RUNTIME_ANALYSIS.md) · [Next chapter →](./04-comparison.md)

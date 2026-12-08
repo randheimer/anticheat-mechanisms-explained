@@ -1,12 +1,14 @@
 [Home](../../README.md) / [BattlEye](../../BATTLEYE_RUNTIME_ANALYSIS.md) / Chapter 2 of 4
 
-# BattlEye Kernel Module (BEDaisy.sys) Technical Architecture & Telemetry Analysis
+<img src="../../assets/battleye-chapter.svg" width="100%" alt="BattlEye research documentation" />
+
+# 2. Hardware Identification (HWID) Telemetry
 
 > **Target Module & Game Environment**: BattlEye (`BEDaisy.sys`) kernel driver deployment for **Grand Theft Auto V (GTA 5)**.
 
----
+[← Previous chapter](./01-architecture.md) · [Chapter index](../../BATTLEYE_RUNTIME_ANALYSIS.md) · [Next chapter →](./03-kernel-integrity.md)
 
-## 2. Hardware Identification (HWID) Telemetry
+---
 
 BattlEye extracts hardware serials, firmware tables, and filesystem descriptors across multiple kernel interfaces and registry keys to construct a machine fingerprint:
 
@@ -83,4 +85,4 @@ BattlEye extracts hardware serials, firmware tables, and filesystem descriptors 
 
 ---
 
-[Repository home](../../README.md) · [BattlEye contents](../../BATTLEYE_RUNTIME_ANALYSIS.md) · [Previous: 1. Architecture & Thread Lifecycle](./01-architecture.md) · [Next: 3. Kernel Integrity & Anti-Tamper Routines](./03-kernel-integrity.md)
+[← Previous chapter](./01-architecture.md) · [Chapter index](../../BATTLEYE_RUNTIME_ANALYSIS.md) · [Next chapter →](./03-kernel-integrity.md)

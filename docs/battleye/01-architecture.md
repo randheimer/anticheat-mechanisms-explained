@@ -1,12 +1,14 @@
 [Home](../../README.md) / [BattlEye](../../BATTLEYE_RUNTIME_ANALYSIS.md) / Chapter 1 of 4
 
-# BattlEye Kernel Module (BEDaisy.sys) Technical Architecture & Telemetry Analysis
+<img src="../../assets/battleye-chapter.svg" width="100%" alt="BattlEye research documentation" />
+
+# 1. Architecture & Thread Lifecycle
 
 > **Target Module & Game Environment**: BattlEye (`BEDaisy.sys`) kernel driver deployment for **Grand Theft Auto V (GTA 5)**.
 
----
+[Chapter index](../../BATTLEYE_RUNTIME_ANALYSIS.md) · [Next chapter →](./02-hardware-identification.md)
 
-## 1. Architecture & Thread Lifecycle
+---
 
 `BEDaisy.sys` implements a multi-threaded architecture consisting of a primary dispatch thread, asynchronous synchronization mutexes, periodic timing routines, and background worker threads.
 
@@ -23,4 +25,4 @@
 
 ---
 
-[Repository home](../../README.md) · [BattlEye contents](../../BATTLEYE_RUNTIME_ANALYSIS.md) · [Next: 2. Hardware Identification (HWID) Telemetry](./02-hardware-identification.md)
+[Chapter index](../../BATTLEYE_RUNTIME_ANALYSIS.md) · [Next chapter →](./02-hardware-identification.md)

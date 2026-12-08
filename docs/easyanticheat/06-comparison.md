@@ -1,12 +1,14 @@
 [Home](../../README.md) / [EasyAntiCheat](../../EAC_RUNTIME_ANALYSIS.md) / Chapter 6 of 6
 
-# EasyAntiCheat Kernel Module (EasyAntiCheat_EOS.sys) Technical Architecture & Telemetry Analysis
+<img src="../../assets/easyanticheat-chapter.svg" width="100%" alt="EasyAntiCheat research documentation" />
+
+# 6. Technical Comparison: EasyAntiCheat vs. BattlEye
 
 > **Target Module & Game Environment**: EasyAntiCheat (`EasyAntiCheat_EOS.sys`) kernel driver deployment for **Fortnite (Epic Games / EOS)**.
 
----
+[← Previous chapter](./05-process-thread-audits.md) · [Chapter index](../../EAC_RUNTIME_ANALYSIS.md)
 
-## 6. Technical Comparison: EasyAntiCheat vs. BattlEye
+---
 
 | Technical Dimension | EasyAntiCheat (`EasyAntiCheat_EOS.sys`) | BattlEye (`BEDaisy.sys`) |
 |---|---|---|
@@ -23,4 +25,4 @@
 
 ---
 
-[Repository home](../../README.md) · [EasyAntiCheat contents](../../EAC_RUNTIME_ANALYSIS.md) · [Previous: 5. Process & Thread Subsystem Audits](./05-process-thread-audits.md)
+[← Previous chapter](./05-process-thread-audits.md) · [Chapter index](../../EAC_RUNTIME_ANALYSIS.md)
