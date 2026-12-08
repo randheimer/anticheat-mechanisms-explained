@@ -29,8 +29,6 @@ This static-analysis source describes the use of official Windows callback inter
 
 The source discusses cryptographic key material in the driver's read-only data, alongside integrity-related functionality.
 
-*Source: `docs/03_Kernel_Callbacks_and_Enforcement.md`.*
-
 ---
 
 [← Previous](02-static-driver-analysis.md) · [V2 index](README.md) · [Next →](04-hardware-telemetry.md)

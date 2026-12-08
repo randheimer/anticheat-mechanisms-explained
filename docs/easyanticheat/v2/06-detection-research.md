@@ -30,8 +30,6 @@ The source organizes its detection research around these categories:
 - [Hardware and platform telemetry](04-hardware-telemetry.md)
 - [User-mode runtime and EOS SDK](05-usermode-and-eos.md)
 
-*Source: `docs/06_Complete_Detection_Catalog_and_Flows.md`.*
-
 ---
 
 [← Previous](05-usermode-and-eos.md) · [V2 index](README.md)

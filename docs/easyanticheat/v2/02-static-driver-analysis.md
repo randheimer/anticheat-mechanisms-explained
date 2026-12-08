@@ -35,8 +35,6 @@ The main research topics are:
 
 The archive contains a derived assembly listing and supporting analysis scripts. These are associated with the documented static-analysis workflow.
 
-*Source: `docs/02_Driver_Obfuscation_and_Devirt.md` and the archive README.*
-
 ---
 
 [← Previous](01-component-architecture.md) · [V2 index](README.md) · [Next →](03-kernel-security.md)

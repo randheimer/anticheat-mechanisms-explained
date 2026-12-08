@@ -28,8 +28,6 @@ The report describes a launcher-side module, game-side integration and a Windows
 
 The source also discusses `pbrules.bin` as a rule-related component.
 
-*Source: `docs/05_Usermode_Agent_EOS_and_Protocol.md` and the archive README.*
-
 ---
 
 [← Previous](04-hardware-telemetry.md) · [V2 index](README.md) · [Next →](06-detection-research.md)

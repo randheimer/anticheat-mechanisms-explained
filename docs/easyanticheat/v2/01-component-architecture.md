@@ -42,8 +42,6 @@ The runtime is associated with `easyanticheat_x64.eac` and its unpacked DLL repr
 
 The source describes shared-memory and event-based coordination between components, alongside integration with Epic Online Services.
 
-*Source: `docs/01_Boot_and_IPC_Architecture.md`.*
-
 ---
 
 [← Previous](00-sample-inventory.md) · [V2 index](README.md) · [Next →](02-static-driver-analysis.md)

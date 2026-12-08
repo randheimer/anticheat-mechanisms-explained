@@ -23,8 +23,6 @@ The source examines hardware-level telemetry and platform security across severa
 
 The source discusses privileged instruction occurrences in the driver as part of static analysis. Instruction occurrences and runtime execution are distinct kinds of evidence.
 
-*Source: `docs/04_DMA_HWID_and_Hardware_Telemetry.md`.*
-
 ---
 
 [← Previous](03-kernel-security.md) · [V2 index](README.md) · [Next →](05-usermode-and-eos.md)

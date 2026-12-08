@@ -32,8 +32,6 @@
 
 The supplied research archive includes static-analysis documentation, Python analysis scripts, a derived assembly listing, extracted strings, configuration and logs. The original executable binaries are intentionally not distributed with this documentation.
 
-*Source: `docs/00_Sample_Inventory.md` and the supplied archive README.*
-
 ---
 
 [V2 index](README.md) · [Next →](01-component-architecture.md)
