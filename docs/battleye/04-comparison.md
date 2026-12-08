@@ -1,12 +1,14 @@
 [Home](../../README.md) / [BattlEye](../../BATTLEYE_RUNTIME_ANALYSIS.md) / Chapter 4 of 4
 
-# BattlEye Kernel Module (BEDaisy.sys) Technical Architecture & Telemetry Analysis
+<img src="../../assets/battleye-chapter.svg" width="100%" alt="BattlEye research documentation" />
+
+# 4. Technical Comparison: BattlEye vs. EasyAntiCheat
 
 > **Target Module & Game Environment**: BattlEye (`BEDaisy.sys`) kernel driver deployment for **Grand Theft Auto V (GTA 5)**.
 
----
+[← Previous chapter](./03-kernel-integrity.md) · [Chapter index](../../BATTLEYE_RUNTIME_ANALYSIS.md)
 
-## 4. Technical Comparison: BattlEye vs. EasyAntiCheat
+---
 
 | Technical Dimension | BattlEye (`BEDaisy.sys`) | EasyAntiCheat (`EasyAntiCheat_EOS.sys`) |
 |---|---|---|
@@ -23,4 +25,4 @@
 
 ---
 
-[Repository home](../../README.md) · [BattlEye contents](../../BATTLEYE_RUNTIME_ANALYSIS.md) · [Previous: 3. Kernel Integrity & Anti-Tamper Routines](./03-kernel-integrity.md)
+[← Previous chapter](./03-kernel-integrity.md) · [Chapter index](../../BATTLEYE_RUNTIME_ANALYSIS.md)

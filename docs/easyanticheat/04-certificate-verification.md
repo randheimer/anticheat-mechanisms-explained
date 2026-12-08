@@ -1,12 +1,14 @@
 [Home](../../README.md) / [EasyAntiCheat](../../EAC_RUNTIME_ANALYSIS.md) / Chapter 4 of 6
 
-# EasyAntiCheat Kernel Module (EasyAntiCheat_EOS.sys) Technical Architecture & Telemetry Analysis
+<img src="../../assets/easyanticheat-chapter.svg" width="100%" alt="EasyAntiCheat research documentation" />
+
+# 4. Certificate Store & Catalog Verification
 
 > **Target Module & Game Environment**: EasyAntiCheat (`EasyAntiCheat_EOS.sys`) kernel driver deployment for **Fortnite (Epic Games / EOS)**.
 
----
+[← Previous chapter](./03-loaded-modules.md) · [Chapter index](../../EAC_RUNTIME_ANALYSIS.md) · [Next chapter →](./05-process-thread-audits.md)
 
-## 4. Certificate Store & Catalog Verification
+---
 
 ### 4.1 Multi-Store Certificate Store & User Hive Sweep
 Thread 1 systematically enumerates every security certificate installed across the operating system:
@@ -45,4 +47,4 @@ Thread 8 (Worker 261) performs an exhaustive scan of the Windows security catalo
 
 ---
 
-[Repository home](../../README.md) · [EasyAntiCheat contents](../../EAC_RUNTIME_ANALYSIS.md) · [Previous: 3. Loaded System Modules Audited (152 Drivers)](./03-loaded-modules.md) · [Next: 5. Process & Thread Subsystem Audits](./05-process-thread-audits.md)
+[← Previous chapter](./03-loaded-modules.md) · [Chapter index](../../EAC_RUNTIME_ANALYSIS.md) · [Next chapter →](./05-process-thread-audits.md)

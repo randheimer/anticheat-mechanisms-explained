@@ -1,12 +1,14 @@
 [Home](../../README.md) / [EasyAntiCheat](../../EAC_RUNTIME_ANALYSIS.md) / Chapter 1 of 6
 
-# EasyAntiCheat Kernel Module (EasyAntiCheat_EOS.sys) Technical Architecture & Telemetry Analysis
+<img src="../../assets/easyanticheat-chapter.svg" width="100%" alt="EasyAntiCheat research documentation" />
+
+# 1. Architecture & Thread Lifecycle
 
 > **Target Module & Game Environment**: EasyAntiCheat (`EasyAntiCheat_EOS.sys`) kernel driver deployment for **Fortnite (Epic Games / EOS)**.
 
----
+[Chapter index](../../EAC_RUNTIME_ANALYSIS.md) · [Next chapter →](./02-hardware-identification.md)
 
-## 1. Architecture & Thread Lifecycle
+---
 
 `EasyAntiCheat_EOS.sys` implements a synchronized multi-threaded architecture consisting of a primary dispatch routine, a periodic watchdog monitor, and 6 dedicated worker threads:
 
@@ -26,4 +28,4 @@
 
 ---
 
-[Repository home](../../README.md) · [EasyAntiCheat contents](../../EAC_RUNTIME_ANALYSIS.md) · [Next: 2. Hardware Identification (HWID) Telemetry](./02-hardware-identification.md)
+[Chapter index](../../EAC_RUNTIME_ANALYSIS.md) · [Next chapter →](./02-hardware-identification.md)

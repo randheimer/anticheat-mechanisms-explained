@@ -1,12 +1,14 @@
 [Home](../../README.md) / [EasyAntiCheat](../../EAC_RUNTIME_ANALYSIS.md) / Chapter 3 of 6
 
-# EasyAntiCheat Kernel Module (EasyAntiCheat_EOS.sys) Technical Architecture & Telemetry Analysis
+<img src="../../assets/easyanticheat-chapter.svg" width="100%" alt="EasyAntiCheat research documentation" />
+
+# 3. Loaded System Modules Audited (152 Drivers)
 
 > **Target Module & Game Environment**: EasyAntiCheat (`EasyAntiCheat_EOS.sys`) kernel driver deployment for **Fortnite (Epic Games / EOS)**.
 
----
+[← Previous chapter](./02-hardware-identification.md) · [Chapter index](../../EAC_RUNTIME_ANALYSIS.md) · [Next chapter →](./04-certificate-verification.md)
 
-## 3. Loaded System Modules Audited (152 Drivers)
+---
 
 During startup, `EasyAntiCheat_EOS.sys` iterates the complete `PsLoadedModuleList` linked list, resolving and validating PE headers for all 152 active kernel drivers:
 
@@ -94,4 +96,4 @@ During startup, `EasyAntiCheat_EOS.sys` iterates the complete `PsLoadedModuleLis
 
 ---
 
-[Repository home](../../README.md) · [EasyAntiCheat contents](../../EAC_RUNTIME_ANALYSIS.md) · [Previous: 2. Hardware Identification (HWID) Telemetry](./02-hardware-identification.md) · [Next: 4. Certificate Store & Catalog Verification](./04-certificate-verification.md)
+[← Previous chapter](./02-hardware-identification.md) · [Chapter index](../../EAC_RUNTIME_ANALYSIS.md) · [Next chapter →](./04-certificate-verification.md)

@@ -1,12 +1,14 @@
 [Home](../../README.md) / [EasyAntiCheat](../../EAC_RUNTIME_ANALYSIS.md) / Chapter 2 of 6
 
-# EasyAntiCheat Kernel Module (EasyAntiCheat_EOS.sys) Technical Architecture & Telemetry Analysis
+<img src="../../assets/easyanticheat-chapter.svg" width="100%" alt="EasyAntiCheat research documentation" />
+
+# 2. Hardware Identification (HWID) Telemetry
 
 > **Target Module & Game Environment**: EasyAntiCheat (`EasyAntiCheat_EOS.sys`) kernel driver deployment for **Fortnite (Epic Games / EOS)**.
 
----
+[← Previous chapter](./01-architecture.md) · [Chapter index](../../EAC_RUNTIME_ANALYSIS.md) · [Next chapter →](./03-loaded-modules.md)
 
-## 2. Hardware Identification (HWID) Telemetry
+---
 
 EasyAntiCheat gathers hardware identifiers across multiple kernel interfaces and registry hierarchies to construct a machine fingerprint:
 
@@ -124,4 +126,4 @@ EasyAntiCheat gathers hardware identifiers across multiple kernel interfaces and
 
 ---
 
-[Repository home](../../README.md) · [EasyAntiCheat contents](../../EAC_RUNTIME_ANALYSIS.md) · [Previous: 1. Architecture & Thread Lifecycle](./01-architecture.md) · [Next: 3. Loaded System Modules Audited (152 Drivers)](./03-loaded-modules.md)
+[← Previous chapter](./01-architecture.md) · [Chapter index](../../EAC_RUNTIME_ANALYSIS.md) · [Next chapter →](./03-loaded-modules.md)
