@@ -8,11 +8,23 @@
 
 [← Previous chapter](./02-hardware-identification.md) · [Chapter index](../../EAC_RUNTIME_ANALYSIS.md) · [Next chapter →](./04-certificate-verification.md)
 
+
+## On this page
+
+- [Modules 1–20](#modules-120)
+- [Modules 21–40](#modules-2140)
+- [Modules 41–60](#modules-4160)
+- [Modules 61–80](#modules-6180)
+- [Modules 81–100](#modules-81100)
+- [Modules 101–120](#modules-101120)
+- [Modules 121–140](#modules-121140)
+- [Modules 141–152](#modules-141152)
+
 ---
 
 During startup, `EasyAntiCheat_EOS.sys` iterates the complete `PsLoadedModuleList` linked list, resolving and validating PE headers for all 152 active kernel drivers:
 
-### Modules 1–20
+## Modules 1–20
 
 | Index | Module Name | Role / Description |
 | ---: | --- | --- |
@@ -37,7 +49,7 @@ During startup, `EasyAntiCheat_EOS.sys` iterates the complete `PsLoadedModuleLis
 | **19** | `WMILIB.SYS` | WMI Library Support |
 | **20** | `dxgkrnl.sys` | DirectX Graphics Kernel |
 
-### Modules 21–40
+## Modules 21–40
 
 | Index | Module Name | Role / Description |
 | ---: | --- | --- |
@@ -62,7 +74,7 @@ During startup, `EasyAntiCheat_EOS.sys` iterates the complete `PsLoadedModuleLis
 | **39** | `volmgrx.sys` | Volume Manager Extension |
 | **40** | `mountmgr.sys` | Mount Point Manager |
 
-### Modules 41–60
+## Modules 41–60
 
 | Index | Module Name | Role / Description |
 | ---: | --- | --- |
@@ -87,7 +99,7 @@ During startup, `EasyAntiCheat_EOS.sys` iterates the complete `PsLoadedModuleLis
 | **59** | `volsnap.sys` | Volume Shadow Copy Driver |
 | **60** | `nvmedisk.sys` | NVMe Disk Driver |
 
-### Modules 61–80
+## Modules 61–80
 
 | Index | Module Name | Role / Description |
 | ---: | --- | --- |
@@ -112,7 +124,7 @@ During startup, `EasyAntiCheat_EOS.sys` iterates the complete `PsLoadedModuleLis
 | **79** | `ndiscap.sys` | NDIS Packet Capture Filter |
 | **80** | `netbios.sys` | NetBIOS Interface |
 
-### Modules 81–100
+## Modules 81–100
 
 | Index | Module Name | Role / Description |
 | ---: | --- | --- |
@@ -137,7 +149,7 @@ During startup, `EasyAntiCheat_EOS.sys` iterates the complete `PsLoadedModuleLis
 | **99** | `UcmCxUcsiNvppc.sys` | NVIDIA Type-C Port Controller |
 | **100** | `UcmCx.sys` | USB Connector Manager Extension |
 
-### Modules 101–120
+## Modules 101–120
 
 | Index | Module Name | Role / Description |
 | ---: | --- | --- |
@@ -162,7 +174,7 @@ During startup, `EasyAntiCheat_EOS.sys` iterates the complete `PsLoadedModuleLis
 | **119** | `hidusb.sys` | USB HID Minidriver |
 | **120** | `HIDCLASS.SYS` | HID Class Driver |
 
-### Modules 121–140
+## Modules 121–140
 
 | Index | Module Name | Role / Description |
 | ---: | --- | --- |
@@ -187,7 +199,7 @@ During startup, `EasyAntiCheat_EOS.sys` iterates the complete `PsLoadedModuleLis
 | **139** | `UCPD.sys` | USB Type-C Port Delivery |
 | **140** | `bindflt.sys` | Windows Bind Filter |
 
-### Modules 141–152
+## Modules 141–152
 
 | Index | Module Name | Role / Description |
 | ---: | --- | --- |

@@ -8,9 +8,23 @@
 
 [← Previous chapter](./03-kernel-integrity.md) · [Chapter index](../../BATTLEYE_RUNTIME_ANALYSIS.md)
 
+
+## On this page
+
+- [Multi-Thread Architecture](#multi-thread-architecture)
+- [Driver Integrity Sweeper](#driver-integrity-sweeper)
+- [Hypervisor & VM Detection](#hypervisor--vm-detection)
+- [Boot Policy Validation](#boot-policy-validation)
+- [HWID Primary Anchors](#hwid-primary-anchors)
+- [Physical Memory Auditing](#physical-memory-auditing)
+- [Thread & Process Audits](#thread--process-audits)
+- [SEH Integrity Verification](#seh-integrity-verification)
+- [Code Integrity (CI) Integration](#code-integrity-ci-integration)
+- [Communication Channel](#communication-channel)
+
 ---
 
-### Multi-Thread Architecture
+## Multi-Thread Architecture
 
 **BattlEye (`BEDaisy.sys`)**
 
@@ -22,7 +36,7 @@
 
 ---
 
-### Driver Integrity Sweeper
+## Driver Integrity Sweeper
 
 **BattlEye (`BEDaisy.sys`)**
 
@@ -34,7 +48,7 @@
 
 ---
 
-### Hypervisor & VM Detection
+## Hypervisor & VM Detection
 
 **BattlEye (`BEDaisy.sys`)**
 
@@ -46,7 +60,7 @@
 
 ---
 
-### Boot Policy Validation
+## Boot Policy Validation
 
 **BattlEye (`BEDaisy.sys`)**
 
@@ -58,7 +72,7 @@ Inspects BCD indirectly through system identifiers and registry descriptors.
 
 ---
 
-### HWID Primary Anchors
+## HWID Primary Anchors
 
 **BattlEye (`BEDaisy.sys`)**
 
@@ -70,7 +84,7 @@ BootIdentifier GUID (`0x5A`), BCD object hierarchy, NVIDIA GPU UUID (`NV2080`), 
 
 ---
 
-### Physical Memory Auditing
+## Physical Memory Auditing
 
 **BattlEye (`BEDaisy.sys`)**
 
@@ -82,7 +96,7 @@ Relies on virtual address table walks, PTE validation, and user/kernel boundary 
 
 ---
 
-### Thread & Process Audits
+## Thread & Process Audits
 
 **BattlEye (`BEDaisy.sys`)**
 
@@ -94,7 +108,7 @@ Performs deep **system-wide TID crawl** (iterating TID 8..3672+ via `PsLookupThr
 
 ---
 
-### SEH Integrity Verification
+## SEH Integrity Verification
 
 **BattlEye (`BEDaisy.sys`)**
 
@@ -106,7 +120,7 @@ Standard kernel exception handlers for memory probing.
 
 ---
 
-### Code Integrity (CI) Integration
+## Code Integrity (CI) Integration
 
 **BattlEye (`BEDaisy.sys`)**
 
@@ -118,7 +132,7 @@ Intercepts `\Registry\Machine\System\CurrentControlSet\Control\CI` and writes `D
 
 ---
 
-### Communication Channel
+## Communication Channel
 
 **BattlEye (`BEDaisy.sys`)**
 
