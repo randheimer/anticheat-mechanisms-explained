@@ -1,0 +1,28 @@
+# EasyAntiCheat Kernel Module (EasyAntiCheat_EOS.sys) Technical Architecture & Telemetry Analysis
+
+> **Target Module & Game Environment**: EasyAntiCheat (`EasyAntiCheat_EOS.sys`) kernel driver deployment for **Fortnite (Epic Games / EOS)**.
+
+---
+
+## 5. Process & Thread Subsystem Audits
+
+### 5.1 System-Wide Thread Crawl (Thread 257)
+* **API:** `PsLookupThreadByThreadId`
+* **Mechanism:**
+  - Sweeps every possible Thread ID starting from TID 8 up to TID 3672+.
+  - Handles `STATUS_INVALID_CID` (`0xc000000b`) for non-existent TIDs.
+  - For existing threads (e.g. TID 8, 12, 16, 20, 160..348), resolves the kernel `ETHREAD` structure, inspects thread start addresses, stack bases, stack limits, and verifies that APC queues or hidden system threads are not injected.
+
+### 5.2 Process Enumeration & Targeted Auditing (Thread 258 & 260)
+* **API:** `NtQuerySystemInformation(SystemProcessInformation = 0x5)`
+  - Dynamically sizes buffer (`0x1000` $\to$ `0xc6280` / `0xc97d0` bytes) to receive all active running processes.
+* **Targeted `EPROCESS` Inspection:**
+  - Iteratively executes `PsLookupProcessByProcessId` across discovered PIDs (PID 236..19164) resolving `EPROCESS` structures.
+  - Compares process image names against cheat tools, inspects token privileges, and audits memory protections.
+
+---
+
+
+---
+
+[Repository home](../../README.md) · [EasyAntiCheat contents](../../EAC_RUNTIME_ANALYSIS.md) · [Previous: 4. Certificate Store & Catalog Verification](./04-certificate-verification.md) · [Next: 6. Technical Comparison: EasyAntiCheat vs. BattlEye](./06-comparison.md)
