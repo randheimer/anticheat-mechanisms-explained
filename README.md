@@ -15,6 +15,8 @@ A comprehensive repository dedicated to reverse engineering, architecture docume
 
 ## Chapter index
 
+Choose a chapter below to open its dedicated page. Each page contains its own section index and previous/next navigation.
+
 ### [BattlEye](BATTLEYE_RUNTIME_ANALYSIS.md)
 
 `BEDaisy.sys` · Grand Theft Auto V
@@ -34,6 +36,8 @@ A comprehensive repository dedicated to reverse engineering, architecture docume
 - [4. Certificate Store & Catalog Verification](docs/easyanticheat/04-certificate-verification.md)
 - [5. Process & Thread Subsystem Audits](docs/easyanticheat/05-process-thread-audits.md)
 - [6. Technical Comparison: EasyAntiCheat vs. BattlEye](docs/easyanticheat/06-comparison.md)
+
+---
 
 ## Research scope
 

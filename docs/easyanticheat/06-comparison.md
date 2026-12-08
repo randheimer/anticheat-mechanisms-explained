@@ -8,9 +8,23 @@
 
 [← Previous chapter](./05-process-thread-audits.md) · [Chapter index](../../EAC_RUNTIME_ANALYSIS.md)
 
+
+## On this page
+
+- [Multi-Thread Architecture](#multi-thread-architecture)
+- [Driver Integrity Sweeper](#driver-integrity-sweeper)
+- [Hypervisor & VM Detection](#hypervisor--vm-detection)
+- [Boot Policy Validation](#boot-policy-validation)
+- [HWID Primary Anchors](#hwid-primary-anchors)
+- [Physical Memory Auditing](#physical-memory-auditing)
+- [Thread & Process Audits](#thread--process-audits)
+- [SEH Integrity Verification](#seh-integrity-verification)
+- [Code Integrity (CI) Integration](#code-integrity-ci-integration)
+- [Communication Channel](#communication-channel)
+
 ---
 
-### Multi-Thread Architecture
+## Multi-Thread Architecture
 
 **EasyAntiCheat (`EasyAntiCheat_EOS.sys`)**
 
@@ -22,7 +36,7 @@
 
 ---
 
-### Driver Integrity Sweeper
+## Driver Integrity Sweeper
 
 **EasyAntiCheat (`EasyAntiCheat_EOS.sys`)**
 
@@ -34,7 +48,7 @@
 
 ---
 
-### Hypervisor & VM Detection
+## Hypervisor & VM Detection
 
 **EasyAntiCheat (`EasyAntiCheat_EOS.sys`)**
 
@@ -46,7 +60,7 @@
 
 ---
 
-### Boot Policy Validation
+## Boot Policy Validation
 
 **EasyAntiCheat (`EasyAntiCheat_EOS.sys`)**
 
@@ -58,7 +72,7 @@ Inspects BCD indirectly through system identifiers and registry descriptors.
 
 ---
 
-### HWID Primary Anchors
+## HWID Primary Anchors
 
 **EasyAntiCheat (`EasyAntiCheat_EOS.sys`)**
 
@@ -70,7 +84,7 @@ ACPI tables (`TPM2`, `DSDT`, `FACP`), Physical BIOS ROM scan (`0xF0000..0xFFFFF`
 
 ---
 
-### Physical Memory Auditing
+## Physical Memory Auditing
 
 **EasyAntiCheat (`EasyAntiCheat_EOS.sys`)**
 
@@ -82,7 +96,7 @@ Explicitly opens `\Device\PhysicalMemory` section handle via `ZwOpenSection` and
 
 ---
 
-### Thread & Process Audits
+## Thread & Process Audits
 
 **EasyAntiCheat (`EasyAntiCheat_EOS.sys`)**
 
@@ -94,7 +108,7 @@ Uses `SystemProcessInformation` (`0x5`) with temporary process suspension (`PsSu
 
 ---
 
-### SEH Integrity Verification
+## SEH Integrity Verification
 
 **EasyAntiCheat (`EasyAntiCheat_EOS.sys`)**
 
@@ -106,7 +120,7 @@ Standard kernel exception handlers for memory probing.
 
 ---
 
-### Code Integrity (CI) Integration
+## Code Integrity (CI) Integration
 
 **EasyAntiCheat (`EasyAntiCheat_EOS.sys`)**
 
@@ -118,7 +132,7 @@ Verifies `CI.dll` disk-vs-memory binary integrity in sweeper thread.
 
 ---
 
-### Communication Channel
+## Communication Channel
 
 **EasyAntiCheat (`EasyAntiCheat_EOS.sys`)**
 

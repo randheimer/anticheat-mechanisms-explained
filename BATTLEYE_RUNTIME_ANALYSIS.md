@@ -8,10 +8,12 @@
 
 ## Chapters
 
-- [1. Architecture & Thread Lifecycle](docs/battleye/01-architecture.md)
-- [2. Hardware Identification (HWID) Telemetry](docs/battleye/02-hardware-identification.md)
-- [3. Kernel Integrity & Anti-Tamper Routines](docs/battleye/03-kernel-integrity.md)
-- [4. Technical Comparison: BattlEye vs. EasyAntiCheat](docs/battleye/04-comparison.md)
+Select a chapter to read the original analysis in smaller sections. Each chapter includes an on-page contents list and navigation.
+
+1. **[Architecture & Thread Lifecycle](docs/battleye/01-architecture.md)**
+2. **[Hardware Identification (HWID) Telemetry](docs/battleye/02-hardware-identification.md)**
+3. **[Kernel Integrity & Anti-Tamper Routines](docs/battleye/03-kernel-integrity.md)**
+4. **[Technical Comparison: BattlEye vs. EasyAntiCheat](docs/battleye/04-comparison.md)**
 
 ---
 
